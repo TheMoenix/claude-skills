@@ -29,6 +29,7 @@ Check in a new session: `/skills` lists the installed skills.
 | `grill-with-docs` | Alias: `/grill-with-docs` runs `grill` | Only when typed |
 | `write-plan` | Settled design → plan file in the repo's style | End of a grill, "write the plan" |
 | `implement-plan` | Plan → one step at a time, stop, report, user commits | "implement @plans/X", "continue" |
+| `browser-check` | Fresh agent tests a frontend change in a real browser against the project's rules | Called by `implement-plan`, "test it in the browser" |
 | `wrap-up` | Update and prune docs so a fresh session can continue | "wrap it up", closing a session |
 | `diagnose` | Logs or error → cause → minimal fix or flag | Pasted logs, "broken", "why" |
 | `slop-audit` | Verified findings report on a codebase | "audit", "check for slop" |

@@ -26,6 +26,7 @@ makes the commit.
   would change a decision in the plan's table.
 - Run the checks the repo has (typecheck, build, lint, tests for the files touched) and fix what
   breaks.
+- If the step changed anything the user sees in the browser, run the `browser-check` skill.
 - Update the plan file: mark the step done, and record deviations where the plan keeps decisions
   (for example "revised mid-build" in the Decisions table).
 - Data migrations: write the script, check it with a dry run, and give the user the exact command.
@@ -37,7 +38,7 @@ End every step with this report, short:
 ```
 **Done** — what changed, with file links.
 **Flags / findings / deviations** — anything surprising, anything that differs from the plan.
-**Verified** — the commands you ran and their real results.
+**Verified** — the commands you ran and their real results, plus the browser check if it applied.
 **How to test** — what to do in the running app (or the command to run when nothing is
 clickable), in a few lines.
 **Next** — the next step and what it covers.
