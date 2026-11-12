@@ -16,8 +16,13 @@ makes the commit.
 3. Work on the plan's **feature branch**, named after the plan file (`plans/billing-export.md` →
    `billing-export`). In each repo the plan touches:
    - Branch exists: switch to it.
-   - Branch missing: `git fetch origin`, then `git switch -c <branch> origin/<default branch>`, so
-     it starts from the latest main.
+   - Branch missing: `git fetch origin`, then
+     `git switch -c <branch> --no-track origin/<default branch>`, so it starts from the latest main.
+     `--no-track` matters: without it the branch tracks `origin/main`, and a plain `git push` goes
+     straight to `main`. The first push is `git push -u origin <branch>`; say so in the first
+     report.
+   - Branch exists but `git branch -vv` shows it tracking the default branch: tell the user, and
+     suggest `git branch --unset-upstream <branch>` before they push.
    - Uncommitted work in the tree: stop and ask before switching.
 4. Take the **cadence** from how the user asked:
    - Default: **stop after each step**.
