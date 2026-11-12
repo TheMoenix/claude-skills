@@ -13,7 +13,13 @@ makes the commit.
 1. Read the plan in full, plus what it links to (roadmap, glossary, prior art).
 2. Find the first step not marked done. Run `git status` in each repo the step touches: work left
    uncommitted from the previous step is the user's to commit, so mention it before starting.
-3. Take the **cadence** from how the user asked:
+3. Work on the plan's **feature branch**, named after the plan file (`plans/billing-export.md` →
+   `billing-export`). In each repo the plan touches:
+   - Branch exists: switch to it.
+   - Branch missing: `git fetch origin`, then `git switch -c <branch> origin/<default branch>`, so
+     it starts from the latest main.
+   - Uncommitted work in the tree: stop and ask before switching.
+4. Take the **cadence** from how the user asked:
    - Default: **stop after each step**.
    - "In one go", "don't stop": work through every step, then report once, step by step.
    A cadence holds for this plan only. A plan that splits work into deploy-gated MRs still gets all
@@ -21,6 +27,9 @@ makes the commit.
 
 ## Each step
 
+- First, run `git branch --show-current` in each repo the step touches and confirm it is the
+  plan's feature branch. On any other branch, switch back (Start, item 3) before changing a file.
+  A repo new to this plan gets its branch the same way.
 - Do exactly what the step says. Where the plan turns out wrong or incomplete, take the smallest
   reasonable choice, record it as a deviation, and keep going. Stop and ask only when the choice
   would change a decision in the plan's table.
