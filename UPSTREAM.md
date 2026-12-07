@@ -89,4 +89,4 @@ upstream skill allows edits.
 
 ## Not taken from upstream
 
-`browser-check`, `slop-audit`, `stakeholder-message`, `save-to-docs` and `disk-cleanup` are local.
+`browser-check`, `implement-in-one-go`, `slop-audit`, `stakeholder-message`, `save-to-docs` and `disk-cleanup` are local.

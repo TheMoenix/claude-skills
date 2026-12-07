@@ -29,6 +29,7 @@ Check in a new session: `/skills` lists the installed skills.
 | `grill-with-docs` | Alias: `/grill-with-docs` runs `grill` | Only when typed |
 | `write-plan` | Settled design → plan file in the repo's style | End of a grill, "write the plan" |
 | `implement-plan` | Plan → one step at a time, stop, report, user commits | "implement @plans/X", "continue" |
+| `implement-in-one-go` | Plan → a parent session runs each step in a fresh agent, commits it, checks once at the end | "implement @plans/X in one go", "don't stop" |
 | `browser-check` | Fresh agent tests a frontend change in a real browser against the project's rules | Called by `implement-plan`, "test it in the browser" |
 | `wrap-up` | Update and prune docs so a fresh session can continue | "wrap it up", closing a session |
 | `diagnose` | Logs or error → cause → minimal fix or flag | Pasted logs, "broken", "why" |
@@ -51,8 +52,9 @@ These are here as examples; copy what you like by hand.
 - `global/CLAUDE.md` — my personal rules for every session (language, discussion vs building,
   production data, code and docs habits). I link it to `~/.claude/CLAUDE.md`.
 - `hooks/git-guard.sh` + `git-rules.md` — a `PreToolUse` hook on Bash. On the first `git` command
-  of a session it adds the git rules to the context, and it asks you before any command that
-  commits, pushes, rewrites or discards work, or deploys. Needs `jq`. To use it, add this to the
+  of a session it adds the git rules to the context. Commits and pushes go through with no prompt on
+  feature branches and are blocked on `main`, `dev` and `prod`; it asks you before any command that
+  rewrites or discards work, force pushes, or deploys. Needs `jq`. To use it, add this to the
   `PreToolUse` list in `~/.claude/settings.json`:
 
   ```json
